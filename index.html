@@ -1,450 +1,592 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Anushrut Jignasu</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" href="website icon link" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anushrut Jignasu</title>
+<meta name="description" content="Anushrut Jignasu — I work on bridging the gap between machine intelligence and physical engineering, building AI systems that reason about geometry, design, and manufacturing. Founding Member of Technical Staff at Xcelsa Labs, New York. PhD, Iowa State University.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Anushrut Jignasu">
+<meta property="og:description" content="I work on bridging the gap between machine intelligence and physical engineering, building AI systems that reason about geometry, design, and manufacturing. Founding Member of Technical Staff at Xcelsa Labs. PhD, Iowa State University.">
+<meta property="og:url" content="https://ajignasu.github.io/">
+<meta property="og:image" content="https://ajignasu.github.io/imgs/avatar.jpg">
+<link rel="canonical" href="https://ajignasu.github.io/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+:root {
+  color-scheme: light;
+  --paper:  #ffffff;
+  --ink:    #16171a;
+  --ink-2:  #4b4e56;
+  --ink-3:  #626670;
+  --rule:   #e3e3df;
+  --chip:   #f1f1ee;
+  --venue:  #e9edff;
+  --accent: #2337d6;
+  --accent-soft: rgba(35, 55, 214, .28);
+  --select: #dfe3ff;
+
+  /* glass */
+  --glass-fill:  rgba(255, 255, 255, .64);
+  --glass-edge:  rgba(255, 255, 255, .85);
+  --glass-rim:   rgba(20, 22, 30, .10);
+  --glass-shade: 0 10px 30px -8px rgba(20, 22, 40, .18), 0 2px 6px rgba(20, 22, 40, .06);
+
+  --serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --sans:  "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:  "Inconsolata", ui-monospace, "SF Mono", Menlo, monospace;
+}
+</style>
+<style id="dark-theme" media="(prefers-color-scheme: dark)">
+:root {
+  color-scheme: dark;
+  --paper:  #111214;
+  --ink:    #ebebe8;
+  --ink-2:  #b0b2b8;
+  --ink-3:  #9699a1;
+  --rule:   #2a2c31;
+  --chip:   #23252a;
+  --venue:  #282d47;
+  --accent: #97a4ff;
+  --accent-soft: rgba(151, 164, 255, .35);
+  --select: #2b3170;
+
+  --glass-fill:  rgba(34, 36, 42, .74);
+  --glass-edge:  rgba(255, 255, 255, .16);
+  --glass-rim:   rgba(0, 0, 0, .5);
+  --glass-shade: 0 10px 30px -8px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .3);
+}
+</style>
+<script>
+(function () {
+  // Apply a saved override before first paint. System mode uses live media queries.
+  function applyTheme(mode) {
+    function media(scheme) {
+      if (mode === 'system') return '(prefers-color-scheme: ' + scheme + ')';
+      return mode === scheme ? 'all' : 'not all';
+    }
+    document.getElementById('dark-theme').media = media('dark');
+    document.querySelector('meta[name="theme-color"][content="#111214"]').media = media('dark');
+    document.querySelector('meta[name="theme-color"][content="#ffffff"]').media = media('light');
+  }
+
+  var mode = 'system';
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') mode = saved;
+  } catch (e) { /* Storage may be disabled. */ }
+  applyTheme(mode);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.getElementById('theme');
+    var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function updateToggle() {
+      var dark = mode === 'system' ? systemDark.matches : mode === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+      toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
+    updateToggle();
+    toggle.hidden = false;
+    systemDark.addEventListener('change', updateToggle);
+    toggle.addEventListener('click', function () {
+      var next = toggle.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+      // Switching back to the device's current theme restores automatic updates.
+      mode = next === (systemDark.matches ? 'dark' : 'light') ? 'system' : next;
+      applyTheme(mode);
+      updateToggle();
+      try {
+        if (mode === 'system') localStorage.removeItem('theme');
+        else localStorage.setItem('theme', mode);
+      } catch (e) { /* The selection still works for this page. */ }
+    });
+  });
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Inconsolata:wght@400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400..500&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.6 var(--serif);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--select); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.u, .bio a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  transition: color .15s, text-decoration-color .15s;
+}
+.u:hover, .bio a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* One narrow column. Reads like a letter on a phone and on a laptop. */
+.page { max-width: 680px; margin: 0 auto; padding: 88px 24px 120px; }
+
+/* ---------------- Intro ---------------- */
+.intro-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.theme {
+  width: 44px; height: 44px; padding: 12px; border: 0; border-radius: 50%;
+  color: var(--ink-2); background: transparent; cursor: pointer;
+}
+.theme:hover { color: var(--ink); background: var(--chip); }
+.theme svg {
+  display: block; width: 100%; height: 100%;
+  fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+.theme[aria-pressed="true"] .moon, .theme[aria-pressed="false"] .sun { display: none; }
+.avatar {
+  width: 136px; height: 136px; border-radius: 50%;
+  object-fit: cover;
+  background: var(--chip);
+}
+h1 {
+  margin-top: 26px;
+  font: 600 34px/1.1 var(--sans);
+  letter-spacing: -.025em;
+}
+.role { margin-top: 10px; font: 400 16px/1.5 var(--mono); color: var(--ink-2); }
+.role .pos { display: block; }
+.role .dot { margin: 0 .3em; color: var(--ink-3); }
+.links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 20px; font: 400 15px/1.4 var(--mono); }
+.links a { color: var(--ink-3); transition: color .15s; }
+.links a:hover { color: var(--accent); }
+
+.bio { margin-top: 28px; }
+.bio p + p { margin-top: .85em; }
 
 
-    <style>
-        /* iOS text autosize + box model + no sideways scroll */
-        html { -webkit-text-size-adjust: 100%; }
-        *, *::before, *::after { box-sizing: border-box; }
-        html, body { overflow-x: hidden; }
-        
-        /* make all images responsive by default */
-        img { max-width: 100%; height: auto; }
-        p, a, td, h1, h2, h3 { word-wrap: break-word; overflow-wrap: anywhere; }
-        :root {
-            --text: #111;
-            --muted: #555;
-            --link: #004fff;
-            --card-gap: 20px;
-        }
+/* ---------------- Sections ---------------- */
+section { margin-top: 80px; }
+.sec-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 1px solid var(--ink); padding-top: 12px; margin-bottom: 28px;
+}
+h2 { font: 600 16px/1.3 var(--sans); letter-spacing: -.005em; }
+.count { color: var(--ink-3); font-weight: 450; margin-left: .4em; font-variant-numeric: tabular-nums; }
 
-        html,
-        body {
-            margin: 0;
-            padding: 0;
-            background: #fff;
-            color: var(--text);
-        }
-        
-        table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-        td, th { vertical-align: top; }
+/* gutter column for years / dates */
+.line { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; }
+.gut  { font: 400 15px/1.55 var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; padding-top: 2px; }
 
-        .main-content {
-            font-family: Montserrat, sans-serif;
-            font-size: 20px;
-            line-height: 1.6;
-            max-width: 980px;
-            width: 100%;
-            margin: 5% auto 8%;
-            padding: 0 20px;
-        }
+/* Papers */
+.filter { display: inline-flex; gap: 2px; font: 500 13.5px/1 var(--sans); }
+.filter button {
+  font: inherit; color: var(--ink-3); background: none; border: 0; cursor: pointer;
+  padding: 6px 9px; border-radius: 3px; transition: color .15s, background .15s;
+}
+.filter button:hover { color: var(--ink); }
+.filter button[aria-pressed="true"] { color: var(--ink); background: var(--chip); }
+.filter .n { color: var(--ink-3); margin-left: 4px; font-variant-numeric: tabular-nums; }
 
-        a {
-            color: var(--link);
-            text-decoration: none;
-        }
+.yg + .yg { margin-top: 32px; }
+.pub + .pub { margin-top: 22px; }
+.pub .t { font: 560 17.5px/1.38 var(--serif); letter-spacing: -.004em; }
+.pub .t a { transition: color .15s; }
+.pub .t a:hover { color: var(--accent); }
+.pub .a { margin-top: 3px; font: 400 14px/1.5 var(--sans); color: var(--ink-3); }
+.pub .a b { font-weight: 600; color: var(--ink-2); }
+.pub .m { margin-top: 6px; font: 400 14px/1.7 var(--sans); color: var(--ink-2); }
+.pub .m i { font: italic 400 15.5px/1 var(--serif); }
+.pub .venue {
+  display: inline-block; max-width: 100%; text-wrap: balance;
+  font: 600 13.5px/1.3 var(--sans); color: var(--ink);
+  background: var(--venue); border-radius: 4px; padding: 2px 6px;
+}
+.pub .m a { color: var(--accent); margin-left: 12px; font: 400 14.5px/1 var(--mono); }
+.pub .m a.vi { font: inherit; color: inherit; margin-left: 0; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .18em; }
+.pub .m a.vi:hover { color: var(--accent); text-decoration-color: currentColor; }
+.pub .m a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.only-first .pub:not([data-first]) { display: none; }
+.only-first .yg:not(:has(.pub[data-first])) { display: none; }
 
-        a:hover {
-            text-decoration: underline;
-        }
+/* Experience */
+.exp .line { grid-template-columns: 108px minmax(0, 1fr); }
+.job + .job { margin-top: 26px; }
+.job .r { font: 600 16.5px/1.45 var(--sans); }
+.job .r span { font-weight: 400; color: var(--ink-2); }
+.job .meta { margin-top: 1px; font: 400 14px/1.5 var(--sans); color: var(--ink-3); }
+.job p.d { margin-top: 6px; font-size: 17px; }
 
-        .spacing {
-            padding: 0 20px;
-        }
+/* Service */
+.svc h3 { font: 600 14px/1.4 var(--sans); color: var(--ink-2); margin-bottom: 8px; }
+.svc div + div { margin-top: 24px; }
+.svc li { font-size: 17px; line-height: 1.5; }
+.svc li + li { margin-top: 4px; }
 
-        h1 {
-            font-size: 34px;
-            margin: 0 0 6px;
-        }
+footer {
+  margin-top: 96px; padding-top: 16px; border-top: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
+  font: 400 14px/1.5 var(--mono); color: var(--ink-3);
+}
+.g28 { font-size: 14px; transition: color .15s; }
+.g28:hover { color: var(--accent); }
 
-        h2 {
-            font-size: 28px;
-            margin: 32px 0 10px;
-        }
+/* ---------------- The one piece of glass ----------------
+   A floating bar that appears once the intro scrolls away.
+   Glass only reads as glass when content moves behind it, so this is the only place it's used. */
+.dock {
+  position: fixed; z-index: 20;
+  left: 50%; bottom: max(20px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px) scale(.98);
+  opacity: 0; visibility: hidden;
+  transition: opacity .28s ease, transform .38s cubic-bezier(.2, .9, .25, 1.15);
 
-        h3 {
-            margin: 16px 0 6px;
-        }
+  display: flex; align-items: center; gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--glass-shade), 0 0 0 1px var(--glass-rim);
+  font: 500 14px/1 var(--sans);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dock {
+    background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(18px) saturate(1.8);
+            backdrop-filter: blur(18px) saturate(1.8);
+    /* specular rim: bright top edge, faint lower edge, hairline outline */
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 -1px 0 rgba(255,255,255,.12),
+      0 0 0 .5px var(--glass-rim),
+      var(--glass-shade);
+  }
+}
+.dock.show { opacity: 1; transform: translate(-50%, 0) scale(1); visibility: visible; }
+.dock a {
+  padding: 9px 14px; border-radius: 999px; color: var(--ink-2);
+  transition: color .15s, background .15s; white-space: nowrap;
+}
+.dock a:hover { color: var(--ink); }
+.dock a[aria-current="true"] { color: var(--ink); background: rgba(127,127,127,.14); }
+.dock .sep { width: 1px; height: 18px; background: var(--rule); margin: 0 4px; }
+.dock .mail { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .dock { transition: opacity .2s; transform: translate(-50%, 0); } }
 
-        .publication-venue {
-            font-size: 18px;
-            font-style: italic;
-            margin-bottom: 10px;
-            color: var(--muted);
-        }
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .page { padding: 48px 20px 110px; }
+  .avatar { width: 112px; height: 112px; }
+  .links { gap: 0 14px; font-size: 15px; }
+  .links a { display: flex; align-items: center; min-height: 40px; }
+  .bio { margin-top: 18px; }
+  .role { font-size: 15px; }
+  h1 { margin-top: 20px; font-size: 30px; }
+  section { margin-top: 64px; }
+  .sec-head { flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filter button { min-height: 40px; }
+  .line, .exp .line { grid-template-columns: minmax(0, 1fr); }
+  .gut { padding: 0 0 4px; }
+  .yg .gut { font-weight: 600; color: var(--ink-2); }
+  .dock { font-size: 13.5px; }
+  .dock a { padding: 14px clamp(6px, 3vw - 3px, 11px); }
+}
 
-        /* Reviewer section layout */
-        .reviewer {
-            display: flex;
-            gap: 4px;
-            flex-direction: column;
-            font-size: 18px;
-            flex-wrap: wrap;
-        }
+@media (max-width: 450px) {
+  .role span { display: block; }
+  .role .dot { display: none; }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); }
+}
 
-        .reviewer>div {
-            min-width: 260px;
-        }
-
-        .header-grid {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 20px;
-            align-items: start;
-        }
-
-        .avatar {
-            width: 320px;
-            /* fixed on wide screens */
-            aspect-ratio: 1 / 1;
-            border-radius: 50%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .avatar-cell {
-            width: auto;
-        }
-
-        /* a little wider than 320 to breathe */
-
-        .advisor {
-            white-space: nowrap;
-            color: var(--link);
-            text-decoration: none;
-        }
-
-        /* ===== Mobile adjustments (≤ 768px) ===== */
-        @media (max-width: 768px) {
-        .main-content {
-            font-size: 16px;
-            margin: 20px auto;
-            padding: 0 12px;
-        }
-
-        /* Header grid collapses to one column */
-        .header-grid { grid-template-columns: 1fr; }
-        .avatar { width: 100%; max-width: 320px; margin: 0 auto; }
-        .avatar-cell { width: 100%; }
-
-        /* Let the advisor link wrap; hide the table spacer */
-        .advisor { white-space: normal; }
-        .spacing { display: none; }
-        td {padding: 10px 0;}
-
-        /* Headings scale */
-        h1 { font-size: 28px; }
-        h2 { font-size: 22px; }
-        h3 { font-size: 18px; }
-
-        /* Reviewer columns stack */
-        .reviewer { gap: 20px; }
-        .reviewer > div { min-width: auto; }
-        }
-    </style>
+@media print {
+  :root { color-scheme: light; --paper: #fff; --ink: #000; --ink-2: #333; --ink-3: #555; --rule: #ccc; --accent: #2337d6; }
+  body { font-size: 11pt; }
+  .page { padding: 0; }
+  .theme, .filter, .g28, .dock { display: none !important; }
+  section { margin-top: 28px; }
+  .pub .venue { background: none; padding: 0; }
+  .pub, .job { break-inside: avoid; }
+  .only-first .pub, .only-first .yg { display: grid !important; }
+}
+</style>
 </head>
 
-
-
 <body>
+<main class="page" id="top">
 
-<div class="main-content">
-    <div class="header-grid">
-        <div>
-            <h2>Anushrut Jignasu</h2>
-            Email: <a href="mailto:ajignasu@iastate.edu">ajignasu@iastate.edu</a><br>
-            <a href="https://scholar.google.com/citations?user=Gb_YM5oAAAAJ&hl=en&oi=ao" target="_blank" rel="noopener">Google Scholar</a> /
-            <a href="https://github.com/ajignasu" target="_blank" rel="noopener">GitHub</a> /
-            <a href="files/CV.pdf" target="_blank" rel="noopener">CV</a>
-            <br><br>
-            I am a PhD candidate at Iowa State University, advised by
-            <a href="https://web.me.iastate.edu/idealab/p-krishnamurthy.html" class="advisor">Prof. Adarsh&nbsp;Krishnamurthy</a>.
-            <br><br>
-            My research lies at the intersection of computer vision, computer graphics, and machine learning. Within this space, I work on neural fields, 3D reconstruction, CAD, foundation models for
-            geometric reasoning, and additive manufacturing.
-        </div>
-        <div class="avatar-cell" align="center">
-            <img src="imgs/portrait.png" class="avatar" alt="Portrait of Anushrut Jignasu">
-        </div>
+  <header id="intro">
+    <div class="intro-row">
+      <img class="avatar" src="imgs/avatar.jpg" width="480" height="480" alt="Anushrut Jignasu" fetchpriority="high">
+      <button type="button" class="theme" id="theme" aria-label="Dark mode" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="moon" d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
     </div>
-    <table style="font-size:18px;">
-        <tr>
-            <td colspan="5">
-                <h2>Work Experience</h2>
-            </td>
-        </tr>
+    <h1>Anushrut Jignasu</h1>
+    <p class="role"><span class="pos">Founding MTS @ Xcelsa Labs</span> <span>Agents for engineering</span> <span class="dot">·</span> <span>Geometric reasoning</span></p>
+    <div class="links">
+      <a href="mailto:anushrut.jignasu@gmail.com">Email</a>
+      <a href="https://github.com/ajignasu">GitHub</a>
+      <a href="https://www.linkedin.com/in/anushrutjignasu">LinkedIn</a>
+      <a href="https://x.com/ajignasu">Twitter</a>
+      <a href="https://scholar.google.com/citations?user=Gb_YM5oAAAAJ&amp;hl=en">Scholar</a>
+      <a href="files/CV.pdf">CV</a>
+    </div>
 
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Research Scientist Intern @ Autodesk</strong>
-                <br>
-                <i>San Francisco, Summer 2025</i>
-                <br>
-                <i>Mentor: <a href="https://grndnl.github.io/" target="_blank" rel="noopener">Daniele Grandi</a></i>
-                <br>
-                <p>Designed a scalable framework for ML-based CAD assembly completion, achieving a 30% improvement in top-1 accuracy over existing baselines.</p>
-            </td>
-        </tr>
+    <div class="bio">
+      <p>I work on bridging the gap between machine intelligence and physical engineering, building AI systems that reason about geometry, design, and manufacturing.</p>
+      <p>PhD from ISU, advised by <a href="https://web.me.iastate.edu/idealab/p-krishnamurthy.html">Adarsh Krishnamurthy</a>. Built <a href="https://slice-100k.github.io/">Slice-100K</a>, a dataset of 100K+ CAD models paired with their G-code (NeurIPS 2024); <a href="https://openaccess.thecvf.com/content/CVPR2024W/DLGC/html/Jignasu_SDFConnect_Neural_Implicit_Surface_Reconstruction_of_a_Sparse_Point_Cloud_CVPRW_2024_paper.html">SDFConnect</a>, for reconstructing surfaces from sparse point clouds; and early work on <a href="https://arxiv.org/abs/2309.02465">language models for G-code</a>. At Autodesk, built <a href="https://github.com/ajignasu/linkify">Linkify</a>, which learns how CAD assemblies fit together.</p>
+    </div>
 
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>ML Engineering Intern @ Genies</strong>
-                <br>
-                <i>Los Angeles, Summer 2024</i>
-                <br>
-                <i>Mentor: <a href="https://www.wuwayne.com/" target="_blank" rel="noopener">Wayne Wu</a></i>
-                <br>
-                <p>Developed differentiable algorithms for SMPL-based mesh deformation and pose estimation, enabling landmark-free pose convergence.</p> 
-            </td>
-        </tr>
+  </header>
 
+  <!-- ===================== Papers ===================== -->
+  <section id="papers" aria-labelledby="papers-h">
+    <div class="sec-head">
+      <h2 id="papers-h">Papers <span class="count"></span></h2>
+      <div class="filter" role="group" aria-label="Filter papers">
+        <button type="button" aria-pressed="true" data-filter="all">All</button>
+        <button type="button" aria-pressed="false" data-filter="first">First author <span class="n"></span></button>
+      </div>
+    </div>
 
-        <tr>
-            <td colspan="5">
-                <h2>Publications</h2>
-            </td>
-        </tr>
+    <div id="pubs">
+      <div class="yg line">
+        <div class="gut">2026</div>
+        <ol>
+          <li class="pub" data-first>
+            <p class="t"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917765">Linkify: Learning from Interface-Augmented Assembly Graphs</a></p>
+            <p class="a"><b>Anushrut Jignasu</b>, Daniele Grandi</p>
+            <p class="m"><i><b class="venue">Computer-Aided Design</b> Special Issue on <a class="vi" href="https://www.sciencedirect.com/special-issue/10MLBP6Q2LP">AI for Geometric and Physical Modeling in Design and Manufacturing</a></i><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917765">Paper</a><a href="https://github.com/ajignasu/linkify">Code</a></p>
+          </li>
+        </ol>
+      </div>
 
-        <tr>
-            <td>
-                <h3>2025</h3>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Linkify: Learning from Interface-Augmented Assembly Graphs</strong><br>
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Daniele Grandi</span><br>
-                <i>Under review</i><br>
-                [<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5917765" target="_blank" rel="noopener">Paper</a>]
-                [<a href="https://github.com/ajignasu/linkify" target="_blank" rel="noopener">Github</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td>
-                <h3>2024</h3>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Slice-100K: A Multimodal Dataset for Extrusion-based 3D Printing</strong><br>
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Kelly O. Marshall</span>, <span>Ankush Kumar Mishra</span>, <span>Lucas Nerone Rillo</span>,
-                <span>Baskar Ganapathysubramanian</span>, <span>Aditya Balu</span>, <span>Chinmay Hegde</span>,
-                and <span>Adarsh Krishnamurthy</span><br>
-                <i>NeurIPS 2024 (Datasets and Benchmark Track)</i><br>
-                [<a href="https://arxiv.org/abs/2407.04180" target="_blank" rel="noopener">ArXiv</a>]
-                [<a href="https://github.com/idealab-isu/SLICE-100K" target="_blank" rel="noopener">Github</a>]
-                [<a href="https://slice-100k.github.io/" target="_blank" rel="noopener">Dataset</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>SDFConnect: Neural Implicit Surface Reconstruction of a Sparse Point Cloud with Topological Constraints</strong><br>
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Aditya Balu</span>, <span>Soumik Sarkar</span>, <span>Chinmay Hegde</span>,
-                <span>Baskar Ganapathysubramanian</span>, and <span>Adarsh Krishnamurthy</span><br>
-                <i>Deep Learning for Geometric Computing (DLGC) Workshop, CVPR 2024</i><br>
-                [<a href="https://openaccess.thecvf.com/content/CVPR2024W/DLGC/html/Jignasu_SDFConnect_Neural_Implicit_Surface_Reconstruction_of_a_Sparse_Point_Cloud_CVPRW_2024_paper.html" target="_blank"
-                    rel="noopener">Link</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>NURBS-based Path Planning for Aerosol Jet Printing of Conformal Electronics</strong><br>
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Jeremy Rurup</span>, <span>Ethan Secor</span>, and <span>Adarsh Krishnamurthy</span><br>
-                <i>Accepted to Journal of Manufacturing Processes, 2024</i><br>
-                [<a href="https://www.sciencedirect.com/science/article/pii/S1526612524002469" target="_blank" rel="noopener">Journal</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Evaluating NeRFs for 3D Plant Geometry Reconstruction in Field Conditions</strong><br>
-                <span>Muhammad Arbab Arshad</span>, <span>Talukder Jubery</span>, <span>James Afful</span>,
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Aditya Balu</span>, <span>Baskar Ganapathysubramanian</span>,
-                <span>Soumik Sarkar</span>, and <span>Adarsh Krishnamurthy</span><br>
-                [<a href="https://arxiv.org/abs/2402.10344" target="_blank" rel="noopener">ArXiv</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td>
-                <h3>2023</h3>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Towards Foundational AI Models for Additive Manufacturing: Language Models for G-Code Debugging, Manipulation, and Comprehension</strong><br>
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Kelly Marshall</span>, <span>Baskar Ganapathysubramanian</span>, <span>Aditya Balu</span>,
-                <span>Chinmay Hegde</span>, and <span>Adarsh Krishnamurthy</span><br>
-                [<a href="https://arxiv.org/abs/2309.02465" target="_blank" rel="noopener">ArXiv</a>]
-                [<a href="https://github.com/idealab-isu/LLM4GCode" target="_blank" rel="noopener">GitHub</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>ZeroForge: Feedforward Text-to-Shape Without 3D Supervision</strong><br>
-                <span>Kelly Marshall</span>, <span>Minh Pham</span>, <span>Ameya Joshi</span>,
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Aditya Balu</span>, <span>Adarsh Krishnamurthy</span>, and <span>Chinmay Hegde</span><br>
-                [<a href="https://arxiv.org/abs/2306.08183" target="_blank" rel="noopener">ArXiv</a>]
-                [<a href="https://github.com/Km3888/ZeroForge" target="_blank" rel="noopener">GitHub</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Deep Learning-based 3D Multigrid Topology Optimization of Manufacturable Designs</strong><br>
-                <span>Jaydeep Rade</span>, <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Ethan Herron</span>, <span>Ashton Corpuz</span>, <span>Baskar Ganapathysubramanian</span>,
-                <span>Soumik Sarkar</span>, <span>Aditya Balu</span>, and <span>Adarsh Krishnamurthy</span><br>
-                <i>Accepted to Engineering Applications of Artificial Intelligence (EAAI) Journal, 2023</i><br>
-                [<a href="https://www.sciencedirect.com/science/article/abs/pii/S0952197623012174" target="_blank" rel="noopener">Journal</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Conformal Aerosol Jet Printing using a 3-Axis Printer</strong><br>
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Jeremy Rurup</span>, <span>Ethan Secor</span>, and <span>Adarsh Krishnamurthy</span><br>
-                <i>51st SME North American Manufacturing Research Conference (NAMRC), 2023</i><br>
-                [<a href="https://www.sciencedirect.com/science/article/abs/pii/S2213846323000688" target="_blank" rel="noopener">Journal</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Latent Diffusion Models for Structural Component Design</strong><br>
-                <span>Ethan Herron</span>, <span>Jaydeep Rade</span>,
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Baskar Ganapathysubramanian</span>, <span>Aditya Balu</span>,
-                <span>Soumik Sarkar</span>, and <span>Adarsh Krishnamurthy</span><br>
-                <i>Accepted to Computer-Aided Design (CAD) Journal, 2024</i><br>
-                [<a href="https://arxiv.org/abs/2309.11601" target="_blank" rel="noopener">ArXiv</a>]
-                [<a href="https://www.sciencedirect.com/science/article/abs/pii/S0010448524000344" target="_blank" rel="noopener">Journal</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Plant Geometry Reconstruction from Field Data using Neural Radiance Fields</strong><br>
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Ethan Herron</span>, <span>Talukder Jubery</span>, <span>James Afful</span>,
-                <span>Aditya Balu</span>, <span>Baskar Ganapathysubramanian</span>,
-                <span>Soumik Sarkar</span>, and <span>Adarsh Krishnamurthy</span><br>
-                <i>2nd Workshop on AI for Agriculture and Food Systems at AAAI 2023</i><br>
-                [<a href="https://openreview.net/forum?id=TvKKqWn_-6" target="_blank" rel="noopener">OpenReview</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td>
-                <h3>2022</h3>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Multigrid Distributed Deep CNNs for Structural Topology Optimization</strong><br>
-                <span>Jaydeep Rade</span>, <span>Aditya Balu</span>, <span>Ethan Herron</span>,
-                <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Sergio Botelho</span>, <span>Santi Adavani</span>, <span>Soumik Sarkar</span>,
-                <span>Baskar Ganapathysubramanian</span>, and <span>Adarsh Krishnamurthy</span><br>
-                <i>Workshop on AI for Design and Manufacturing at AAAI 2022</i><br>
-                [<a href="https://openreview.net/forum?id=BJSHAXe-XZz" target="_blank" rel="noopener">OpenReview</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Fast Unsupervised Generative Design for Structural Topology Optimization</strong><br>
-                <span>Ethan Herron</span>, <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Jaydeep Rade</span>, <span>Xian Yeow Lee</span>, <span>Aditya Balu</span>,
-                <span>Adarsh Krishnamurthy</span>, and <span>Soumik Sarkar</span><br>
-                <i>Workshop on AI for Design and Manufacturing at AAAI 2022</i><br>
-                [<a href="https://openreview.net/forum?id=r7-mkF0QOCr" target="_blank" rel="noopener">OpenReview</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Deep Implicit Surface Reconstruction of 3D Plant Geometry from Point Cloud</strong><br>
-                <span>Anjana Prasad</span>, <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                <span>Zaki Jubery</span>, <span>Soumik Sarkar</span>, <span>Baskar Ganapathysubramanian</span>,
-                <span>Aditya Balu</span>, and <span>Adarsh Krishnamurthy</span><br>
-                <i>Workshop on AI for Agriculture and Food Systems at AAAI 2022</i><br>
-                [<a href="https://openreview.net/forum?id=F4eTwol9qne" target="_blank" rel="noopener">OpenReview</a>]
-            </td>
-        </tr>
-        
-        <tr>
-            <td>
-                <h3>2021</h3>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="4" valign="middle" style="padding-bottom: 20px;">
-                <strong>Direct 3D Printing of Multi-level Voxel Models</strong><br>
-                <span>Sambit Ghadai</span>, <span style="color: var(--link); font-weight:600;">Anushrut Jignasu</span>,
-                and <span>Adarsh Krishnamurthy</span><br>
-                <i>Accepted to Additive Manufacturing Journal, 2021</i><br>
-                [<a href="https://www.sciencedirect.com/science/article/pii/S2214860421000944" target="_blank" rel="noopener">Journal</a>]
-            </td>
-        </tr>
+      <div class="yg line">
+        <div class="gut">2024</div>
+        <ol>
+          <li class="pub" data-first>
+            <p class="t"><a href="https://arxiv.org/abs/2407.04180">Slice-100K: A Multimodal Dataset for Extrusion-based 3D Printing</a></p>
+            <p class="a"><b>Anushrut Jignasu</b>, Kelly O. Marshall, Ankush Kumar Mishra, Lucas Nerone Rillo, Baskar Ganapathysubramanian, Aditya Balu, Chinmay Hegde, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">NeurIPS 2024</b> Datasets and Benchmarks</i><a href="https://arxiv.org/abs/2407.04180">arXiv</a><a href="https://github.com/idealab-isu/SLICE-100K">Code</a><a href="https://slice-100k.github.io/">Dataset</a></p>
+          </li>
+          <li class="pub" data-first>
+            <p class="t"><a href="https://openaccess.thecvf.com/content/CVPR2024W/DLGC/html/Jignasu_SDFConnect_Neural_Implicit_Surface_Reconstruction_of_a_Sparse_Point_Cloud_CVPRW_2024_paper.html">SDFConnect: Neural Implicit Surface Reconstruction of a Sparse Point Cloud with Topological Constraints</a></p>
+            <p class="a"><b>Anushrut Jignasu</b>, Aditya Balu, Soumik Sarkar, Chinmay Hegde, Baskar Ganapathysubramanian, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">CVPR 2024 Workshop</b> on Deep Learning for Geometric Computing</i><a href="https://openaccess.thecvf.com/content/CVPR2024W/DLGC/html/Jignasu_SDFConnect_Neural_Implicit_Surface_Reconstruction_of_a_Sparse_Point_Cloud_CVPRW_2024_paper.html">Paper</a></p>
+          </li>
+          <li class="pub" data-first>
+            <p class="t"><a href="https://www.sciencedirect.com/science/article/pii/S1526612524002469">NURBS-based Path Planning for Aerosol Jet Printing of Conformal Electronics</a></p>
+            <p class="a"><b>Anushrut Jignasu</b>, Jeremy Rurup, Ethan Secor, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">Journal of Manufacturing Processes</b></i><a href="https://www.sciencedirect.com/science/article/pii/S1526612524002469">Paper</a></p>
+          </li>
+          <li class="pub">
+            <p class="t"><a href="https://arxiv.org/abs/2402.10344">Evaluating NeRFs for 3D Plant Geometry Reconstruction in Field Conditions</a></p>
+            <p class="a">Muhammad Arbab Arshad, Talukder Jubery, James Afful, <b>Anushrut Jignasu</b>, Aditya Balu, Baskar Ganapathysubramanian, Soumik Sarkar, Adarsh Krishnamurthy</p>
+            <p class="m"><i>arXiv preprint</i><a href="https://arxiv.org/abs/2402.10344">arXiv</a></p>
+          </li>
+        </ol>
+      </div>
 
+      <div class="yg line">
+        <div class="gut">2023</div>
+        <ol>
+          <li class="pub" data-first>
+            <p class="t"><a href="https://arxiv.org/abs/2309.02465">Towards Foundational AI Models for Additive Manufacturing: Language Models for G-Code Debugging, Manipulation, and Comprehension</a></p>
+            <p class="a"><b>Anushrut Jignasu</b>, Kelly Marshall, Baskar Ganapathysubramanian, Aditya Balu, Chinmay Hegde, Adarsh Krishnamurthy</p>
+            <p class="m"><i>arXiv preprint</i><a href="https://arxiv.org/abs/2309.02465">arXiv</a><a href="https://github.com/idealab-isu/LLM4GCode">Code</a></p>
+          </li>
+          <li class="pub">
+            <p class="t"><a href="https://arxiv.org/abs/2306.08183">ZeroForge: Feedforward Text-to-Shape Without 3D Supervision</a></p>
+            <p class="a">Kelly Marshall, Minh Pham, Ameya Joshi, <b>Anushrut Jignasu</b>, Aditya Balu, Adarsh Krishnamurthy, Chinmay Hegde</p>
+            <p class="m"><i>arXiv preprint</i><a href="https://arxiv.org/abs/2306.08183">arXiv</a><a href="https://github.com/Km3888/ZeroForge">Code</a></p>
+          </li>
+          <li class="pub">
+            <p class="t"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0952197623012174">Deep Learning-based 3D Multigrid Topology Optimization of Manufacturable Designs</a></p>
+            <p class="a">Jaydeep Rade, <b>Anushrut Jignasu</b>, Ethan Herron, Ashton Corpuz, Baskar Ganapathysubramanian, Soumik Sarkar, Aditya Balu, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">Engineering Applications of Artificial Intelligence</b></i><a href="https://www.sciencedirect.com/science/article/abs/pii/S0952197623012174">Paper</a></p>
+          </li>
+          <li class="pub" data-first>
+            <p class="t"><a href="https://www.sciencedirect.com/science/article/abs/pii/S2213846323000688">Conformal Aerosol Jet Printing using a 3-Axis Printer</a></p>
+            <p class="a"><b>Anushrut Jignasu</b>, Jeremy Rurup, Ethan Secor, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">NAMRC 51 (SME)</b></i><a href="https://www.sciencedirect.com/science/article/abs/pii/S2213846323000688">Paper</a></p>
+          </li>
+          <li class="pub">
+            <p class="t"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0010448524000344">Latent Diffusion Models for Structural Component Design</a></p>
+            <p class="a">Ethan Herron, Jaydeep Rade, <b>Anushrut Jignasu</b>, Baskar Ganapathysubramanian, Aditya Balu, Soumik Sarkar, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">Computer-Aided Design, 2024</b></i><a href="https://arxiv.org/abs/2309.11601">arXiv</a><a href="https://www.sciencedirect.com/science/article/abs/pii/S0010448524000344">Paper</a></p>
+          </li>
+          <li class="pub" data-first>
+            <p class="t"><a href="https://openreview.net/forum?id=TvKKqWn_-6">Plant Geometry Reconstruction from Field Data using Neural Radiance Fields</a></p>
+            <p class="a"><b>Anushrut Jignasu</b>, Ethan Herron, Talukder Jubery, James Afful, Aditya Balu, Baskar Ganapathysubramanian, Soumik Sarkar, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">AAAI 2023 Workshop</b> on AI for Agriculture and Food Systems</i><a href="https://openreview.net/forum?id=TvKKqWn_-6">OpenReview</a></p>
+          </li>
+        </ol>
+      </div>
 
+      <div class="yg line">
+        <div class="gut">2022</div>
+        <ol>
+          <li class="pub">
+            <p class="t"><a href="https://openreview.net/forum?id=BJSHAXe-XZz">Multigrid Distributed Deep CNNs for Structural Topology Optimization</a></p>
+            <p class="a">Jaydeep Rade, Aditya Balu, Ethan Herron, <b>Anushrut Jignasu</b>, Sergio Botelho, Santi Adavani, Soumik Sarkar, Baskar Ganapathysubramanian, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">AAAI 2022 Workshop</b> on AI for Design and Manufacturing</i><a href="https://openreview.net/forum?id=BJSHAXe-XZz">OpenReview</a></p>
+          </li>
+          <li class="pub">
+            <p class="t"><a href="https://openreview.net/forum?id=r7-mkF0QOCr">Fast Unsupervised Generative Design for Structural Topology Optimization</a></p>
+            <p class="a">Ethan Herron, <b>Anushrut Jignasu</b>, Jaydeep Rade, Xian Yeow Lee, Aditya Balu, Adarsh Krishnamurthy, Soumik Sarkar</p>
+            <p class="m"><i><b class="venue">AAAI 2022 Workshop</b> on AI for Design and Manufacturing</i><a href="https://openreview.net/forum?id=r7-mkF0QOCr">OpenReview</a></p>
+          </li>
+          <li class="pub">
+            <p class="t"><a href="https://openreview.net/forum?id=F4eTwol9qne">Deep Implicit Surface Reconstruction of 3D Plant Geometry from Point Cloud</a></p>
+            <p class="a">Anjana Prasad, <b>Anushrut Jignasu</b>, Zaki Jubery, Soumik Sarkar, Baskar Ganapathysubramanian, Aditya Balu, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">AAAI 2022 Workshop</b> on AI for Agriculture and Food Systems</i><a href="https://openreview.net/forum?id=F4eTwol9qne">OpenReview</a></p>
+          </li>
+        </ol>
+      </div>
 
-<tr>
-    <td colspan="5">
-        <h2>Reviewer</h2>
-        <div class="reviewer">
-            <div>
-                <strong>Conferences</strong>
-                <ul style="margin-top: 8px; padding-left: 20px;">
-                    <li>NeurIPS 2025, 2026</li>
-                    <li>ICLR 2025, 2026</li>
-                    <li>BMVC 2025</li>
-                    <li>Solid and Physical Modeling (SPM) 2025</li>
-                </ul>
-            </div>
-            <div>
-                <strong>Journals</strong>
-                <ul style="margin-top: 8px; padding-left: 20px;">
-                    <li>Transactions on Machine Learning Research (TMLR)</li>
-                    <li>IEEE Transactions on Visualization and Computer Graphics (TVCG)</li>
-                    <li> Computer-Aided Design (CAD)</li>
-                    <li>Engineering Applications of Artificial Intelligence (EAAI)</li>
-                    <li>Journal of Intelligent Manufacturing</li>
-                </ul>
-            </div>
-        </div>
-    </td>
-</tr>
-        
-        <tr>
-            <td colspan="5">
-                <h5>Template: <a href="https://czq142857.github.io/" style="text-decoration: none">Zhiqin Chen</a></h5>
-            </td>
-        </tr>
-    </table>
-</div>
+      <div class="yg line">
+        <div class="gut">2021</div>
+        <ol>
+          <li class="pub">
+            <p class="t"><a href="https://www.sciencedirect.com/science/article/pii/S2214860421000944">Direct 3D Printing of Multi-level Voxel Models</a></p>
+            <p class="a">Sambit Ghadai, <b>Anushrut Jignasu</b>, Adarsh Krishnamurthy</p>
+            <p class="m"><i><b class="venue">Additive Manufacturing</b></i><a href="https://www.sciencedirect.com/science/article/pii/S2214860421000944">Paper</a></p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
+  <!-- ===================== Experience ===================== -->
+  <section id="experience" class="exp" aria-labelledby="exp-h">
+    <div class="sec-head"><h2 id="exp-h">Experience</h2></div>
+
+    <div class="job line">
+      <div class="gut">2026 – now</div>
+      <div>
+        <p class="r">Founding Member of Technical Staff <span>· Xcelsa Labs</span></p>
+        <p class="meta">New York</p>
+      </div>
+    </div>
+
+    <div class="job line">
+      <div class="gut">2025</div>
+      <div>
+        <p class="r">Research Scientist Intern <span>· Autodesk</span></p>
+        <p class="meta">San Francisco · with <a class="u" href="https://grndnl.github.io/">Daniele Grandi</a></p>
+        <p class="d">Contact-aware graph learning for CAD assembly completion; +30% top-1 accuracy over baselines.</p>
+      </div>
+    </div>
+
+    <div class="job line">
+      <div class="gut">2024</div>
+      <div>
+        <p class="r">ML Engineering Intern <span>· Genies</span></p>
+        <p class="meta">Los Angeles · with <a class="u" href="https://www.wuwayne.com/">Wayne Wu</a></p>
+        <p class="d">Differentiable SMPL-based mesh deformation and pose estimation, without ground-truth landmarks.</p>
+      </div>
+    </div>
+
+    <div class="job line">
+      <div class="gut">2021 – 2026</div>
+      <div>
+        <p class="r">PhD Researcher <span>· IDEA Lab, Iowa State University</span></p>
+        <p class="meta">Ames, Iowa · with <a class="u" href="https://web.me.iastate.edu/idealab/p-krishnamurthy.html">Adarsh Krishnamurthy</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Service ===================== -->
+  <section id="service" class="svc" aria-labelledby="svc-h">
+    <div class="sec-head"><h2 id="svc-h">Service</h2></div>
+    <div>
+      <h3>Reviewer, conferences</h3>
+      <ul>
+        <li>NeurIPS 2025, 2026</li>
+        <li>ICLR 2025, 2026, 2027</li>
+        <li>BMVC 2025</li>
+        <li>Solid and Physical Modeling (SPM) 2025</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Reviewer, journals</h3>
+      <ul>
+        <li>Transactions on Machine Learning Research</li>
+        <li>IEEE Transactions on Visualization and Computer Graphics</li>
+        <li>Computer-Aided Design</li>
+        <li>Engineering Applications of Artificial Intelligence</li>
+        <li>Journal of Intelligent Manufacturing</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span>Last updated December 2026</span>
+    <a class="g28" href="#top" title="G28 — home all axes">G28 ; back to top</a>
+  </footer>
+</main>
+
+<nav class="dock" id="dock" aria-label="Sections">
+  <a href="#papers">Papers</a>
+  <a href="#experience">Experience</a>
+  <a href="#service">Service</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a class="mail" href="mailto:anushrut.jignasu@gmail.com">Email</a>
+</nav>
+
+<script>
+(function () {
+  /* Papers filter */
+  var pubs = document.getElementById('pubs');
+  document.querySelector('#papers-h .count').textContent = pubs.querySelectorAll('.pub').length;
+  document.querySelector('.filter .n').textContent = pubs.querySelectorAll('.pub[data-first]').length;
+  var buttons = document.querySelectorAll('.filter button');
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      pubs.classList.toggle('only-first', b.dataset.filter === 'first');
+    });
+  });
+
+  /* Glass dock: appears once the intro has scrolled away; marks the section in view. */
+  var dock = document.getElementById('dock');
+  if (!('IntersectionObserver' in window)) { dock.classList.add('show'); return; }
+  new IntersectionObserver(function (e) {
+    dock.classList.toggle('show', !e[0].isIntersecting);
+  }, { rootMargin: '0px 0px -40% 0px' }).observe(document.getElementById('intro'));
+
+  var links = {};
+  dock.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.hash.slice(1)] = a; });
+  var current = null;
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var a = links[e.target.id];
+      if (e.isIntersecting) {
+        if (current && current !== a) current.removeAttribute('aria-current');
+        current = a; a.setAttribute('aria-current', 'true');
+      } else if (a === current) {
+        a.removeAttribute('aria-current'); current = null;
+      }
+    });
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { spy.observe(s); });
+})();
+</script>
 </body>
 </html>
